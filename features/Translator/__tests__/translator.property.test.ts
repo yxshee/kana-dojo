@@ -533,6 +533,21 @@ describe('Translator Store Property Tests', () => {
     });
   });
 
+  it.each([
+    ['ｶﾀｶﾅ', 'ja', 'en'],
+    ['ｶﾞｽ A', 'ja', 'en'],
+    ['ﾊﾟﾝ AB', 'en', 'ja'],
+  ])('auto-detects the translation direction for %s', (text, from, to) => {
+    useTranslatorStore.setState({ autoDetect: true });
+    useTranslatorStore.getState().setSourceText(text);
+
+    expect(useTranslatorStore.getState()).toMatchObject({
+      sourceText: text,
+      sourceLanguage: from,
+      targetLanguage: to,
+    });
+  });
+
   /**
    * **Feature: japanese-translator, Property 3: Swap preserves content**
    * For any translator state with source text and translated text, swapping languages

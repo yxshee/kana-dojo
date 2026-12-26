@@ -14,7 +14,10 @@ export function detectLanguage(text: string): LanguageDetectionResult {
 
   // Count Japanese characters
   const hiraganaCount = (trimmedText.match(/[\u3040-\u309F]/g) || []).length;
-  const katakanaCount = (trimmedText.match(/[\u30A0-\u30FF]/g) || []).length;
+  // Count half-width kana without counting their voicing marks as extra letters.
+  const katakanaCount = (
+    trimmedText.match(/[\u30A0-\u30FF\uFF66-\uFF9D]/g) || []
+  ).length;
   const kanjiCount = (trimmedText.match(/[\u4E00-\u9FAF]/g) || []).length;
   const japaneseCount = hiraganaCount + katakanaCount + kanjiCount;
 
